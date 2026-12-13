@@ -316,106 +316,75 @@ margin: 15px auto 35px;  text-align: center;
 }
 
 
-  .world {
-    width: calc(100% - 24px) !important;
-    max-width: 100% !important;
-    min-height: 980px !important;
-    height: 980px !important;
-    margin: 24px auto 55px !important;
-    box-sizing: border-box !important;
-    border-radius: 28px !important;
-    background-image: url("./garden-bg.webp") !important;
-    background-size: 100% 100% !important;
+ /* MOBILE LANDSCAPE GARDEN */
+@media (max-width: 650px) {
+
+  #world.world {
+    position: relative !important;
+    width: 94vw !important;
+    max-width: 650px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 10 !important;
+    margin: 20px auto 35px !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    background-image:
+      linear-gradient(rgba(30,15,60,.08), rgba(30,15,60,.12)),
+      url("./assets/garden-bg.webp") !important;
+    background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
   }
 
-  .memories {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-  }
-
-  .memory {
-    width: 42% !important;
-    max-width: none !important;
-    padding: 7px 7px 17px !important;
-    box-sizing: border-box !important;
-    transform: rotate(var(--r)) !important;
-  }
-
-  .memory img {
-    width: 100% !important;
-    height: 115px !important;
-    aspect-ratio: auto !important;
-    object-fit: cover !important;
-  }
-
-  /* Column 1 */
-  .memory:nth-child(1) { left: 4% !important; top: 6% !important; }
-  .memory:nth-child(3) { left: 4% !important; top: 28% !important; }
-  .memory:nth-child(5) { left: 4% !important; top: 50% !important; }
-  .memory:nth-child(7) { left: 4% !important; top: 72% !important; }
-
-  /* Column 2 */
-  .memory:nth-child(2) { left: 54% !important; top: 6% !important; }
-  .memory:nth-child(4) { left: 54% !important; top: 28% !important; }
-  .memory:nth-child(6) { left: 54% !important; top: 50% !important; }
-  .memory:nth-child(8) { left: 54% !important; top: 72% !important; }
-
-}
- 
-
-  /* Compact, square enchanted garden */
-  #world.world {
-    width: calc(100vw - 24px) !important;
-    max-width: 420px !important;
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 22px auto 35px !important;
-    border-radius: 26px !important;
-    background-size: cover !important;
-    background-position: center !important;
-  }
-
-  /* Real grid: no absolute-position overlap */
+  /* 4 columns × 2 rows */
   #memories.memories {
     position: absolute !important;
     inset: 0 !important;
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
-    gap: 9px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
     padding: 12px !important;
     box-sizing: border-box !important;
   }
 
-  /* Override JavaScript inline left/top coordinates */
+  /* Individual floating Polaroid pictures */
   #memories .memory {
     position: relative !important;
-    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
     width: 100% !important;
-    max-width: none !important;
     height: 100% !important;
     min-width: 0 !important;
-    padding: 5px 5px 12px !important;
+    min-height: 0 !important;
+    max-width: none !important;
     margin: 0 !important;
-    transform: rotate(0deg) !important;
-    animation: none !important;
+    padding: 5px 5px 10px !important;
+    box-sizing: border-box !important;
     overflow: hidden !important;
+    transform: rotate(var(--r)) !important;
+    animation: memoryFloat var(--dur, 5s) ease-in-out infinite alternate !important;
   }
 
   #memories .memory img {
+    display: block !important;
     width: 100% !important;
     height: 100% !important;
     min-height: 0 !important;
-    aspect-ratio: auto !important;
     object-fit: cover !important;
   }
 
-  /* Smaller phone header and spacing */
+  @keyframes memoryFloat {
+    from {
+      translate: 0 -3px;
+    }
+    to {
+      translate: 0 3px;
+    }
+  }
+
+  /* Smaller phone header */
   header {
     padding: 12px !important;
     justify-content: center !important;
@@ -431,118 +400,10 @@ margin: 15px auto 35px;  text-align: center;
   }
 
   .sectionTitle {
-    font-size: 42px !important;
+    font-size: 40px !important;
   }
 
-  /* Compact picture/song popup */
-  .modal {
-    padding: 8px !important;
-    align-items: center !important;
-  }
-
-  .modalBox {
-    width: 100% !important;
-    max-width: 480px !important;
-    max-height: 92dvh !important;
-    padding: 14px !important;
-    border-radius: 22px !important;
-    overflow-y: auto !important;
-  }
-
-  .modalBox h2 {
-    font-size: 30px !important;
-    margin: 8px 0 !important;
-  }
-
-  .modalBox img {
-    display: block !important;
-    width: auto !important;
-    max-width: 100% !important;
-    max-height: 25dvh !important;
-    margin: 8px auto !important;
-    object-fit: contain !important;
-  }
-
-  .modalBox p {
-    line-height: 1.45 !important;
-    margin: 8px 0 !important;
-    font-size: 14px !important;
-  }
-
-  .modalBox .btn {
-    padding: 10px 16px !important;
-    margin: 6px auto !important;
-  }
-
-  #audio {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 8px 0 !important;
-  }
-
-  .close {
-    padding: 8px 12px !important;
-  }
-}
-
-
-  /* Compact square garden */
-  #world {
-    width: min(94vw, 400px) !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1 !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    margin: 24px auto 35px !important;
-    border-radius: 25px !important;
-    background:
-      linear-gradient(rgba(30,15,60,.12),rgba(30,15,60,.18)),
-      url("./garden-bg.webp") center / cover no-repeat !important;
-    overflow: hidden !important;
-  }
-
-  /* Actual 2x4 layout */
-  #memories {
-    position: absolute !important;
-    inset: 0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-    grid-template-rows: repeat(4,minmax(0,1fr)) !important;
-    gap: 8px !important;
-    padding: 12px !important;
-    width: 100% !important;
-    height: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  #memories .memory {
-    position: relative !important;
-    inset: auto !important;
-    left: auto !important;
-    top: auto !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 4px 4px 13px !important;
-    box-sizing: border-box !important;
-    transform: none !important;
-    animation: none !important;
-    overflow: hidden !important;
-  }
-
-  #memories .memory img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-height: none !important;
-    aspect-ratio: auto !important;
-    object-fit: cover !important;
-  }
-
-  /* Keep modal compact and centered */
+  /* Memory popup */
   #modal {
     padding: 8px !important;
     align-items: center !important;
@@ -559,125 +420,28 @@ margin: 15px auto 35px;  text-align: center;
 
   #modal #modalTitle {
     font-size: 30px !important;
-    margin: 8px 0 !important;
   }
 
   #modal #modalImg {
-    display: block !important;
-    width: auto !important;
     max-width: 100% !important;
+    max-height: 25dvh !important;
+    width: auto !important;
     height: auto !important;
-    max-height: 20dvh !important;
     object-fit: contain !important;
-    margin: 8px auto !important;
   }
 
   #modal #modalMessage {
     font-size: 14px !important;
     line-height: 1.45 !important;
-    margin: 8px 0 !important;
-  }
-
-  #modal #modalExtra {
-    margin: 8px 0 !important;
   }
 
   #modal #audio {
     width: 100% !important;
     max-width: 100% !important;
-    margin: 8px 0 !important;
   }
 
   #modal .btn {
     padding: 10px 16px !important;
-    margin: 6px auto !important;
-  }
-
-  /* Reduce excess page spacing */
-  main {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-
-  .sectionTitle {
-    font-size: 40px !important;
-  }
-
-}
-/* MOBILE GARDEN — SMALL FLOATING MEMORIES */
-@media (max-width: 650px) {
-
-  /* Keep the garden square and compact */
-  #world {
-    position: relative !important;
-    width: min(92vw, 390px) !important;
-    height: min(92vw, 390px) !important;
-    min-height: 0 !important;
-    max-height: 390px !important;
-    margin: 20px auto !important;
-    overflow: hidden !important;
-    border-radius: 24px !important;
-    background-position: center !important;
-    background-size: cover !important;
-  }
-
-  /* Remove the grid — let the photos float freely */
-  #memories {
-    position: absolute !important;
-    inset: 0 !important;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    padding: 0 !important;
-  }
-
-  /* Small floating photo cards */
-  #memories .memory {
-    position: absolute !important;
-    width: clamp(58px, 18vw, 76px) !important;
-    height: clamp(72px, 22vw, 94px) !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    max-width: none !important;
-    max-height: none !important;
-    padding: 4px 4px 10px !important;
-    box-sizing: border-box !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-    z-index: 2 !important;
-  }
-
-  #memories .memory img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-  }
-
-  /* Compact memory popup */
-  #modal {
-    padding: 8px !important;
-    align-items: center !important;
-  }
-
-  #modal .modalBox {
-    width: 100% !important;
-    max-width: 460px !important;
-    max-height: 88dvh !important;
-    padding: 14px !important;
-    overflow-y: auto !important;
-  }
-
-  #modal #modalImg {
-    max-height: 20dvh !important;
-    width: auto !important;
-    max-width: 100% !important;
-    object-fit: contain !important;
-  }
-
-  #modal #audio {
-    width: 100% !important;
-    max-width: 100% !important;
   }
 }
 </style>
