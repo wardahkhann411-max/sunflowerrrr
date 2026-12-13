@@ -736,15 +736,15 @@ const modal=document.getElementById("modal"),audio=document.getElementById("audi
 let found=new Set(),focusBack=null,secret=false;
 
 const pos = [
-  [3, 7],
-  [27, 7],
-  [51, 7],
-  [75, 7],
+  [4, 7],
+  [28, 7],
+  [52, 7],
+  [76, 7],
 
-  [3, 54],
-  [27, 54],
-  [51, 54],
-  [75, 54]
+  [4, 56],
+  [28, 56],
+  [52, 56],
+  [76, 56]
 ];
 DATA.memories.forEach((m,i)=>{
  const b=document.createElement("button");b.className="memory";b.style.left=pos[i][0]+"%";b.style.top=pos[i][1]+"%";b.style.setProperty("--r",(i%2?5:-6)+"deg");b.style.setProperty("--dur",(4+i%3)+"s");b.setAttribute("aria-label","Open "+m.title);
