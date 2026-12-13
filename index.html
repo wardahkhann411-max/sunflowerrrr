@@ -721,7 +721,7 @@ const DATA={
   {
     title: "Our soundtrack",
     photo: "./6.png",
-    message: "Wallahi, whenever I'm gonna listen to swan lake for the rest of my life, it will remind me of this picture",
+    message: "Wallahi, whenever we both will listen to this song, it will remind of us each other.",
     song: "./song6.mp3",
     start: 10
   },
@@ -775,11 +775,8 @@ function openMemory(i,el){
  yt.src="";yt.style.display="none";audio.pause();audio.removeAttribute("src");audio.style.display="none";audio.load();
  if(m.voice){audio.src=DATA.voice;audio.style.display="block"}
 if(m.song){
-  // Preload the song when the memory opens
   audio.preload = "auto";
   audio.src = m.song;
-  audio.style.display = "block";
-  audio.load();
 
   const b = document.createElement("button");
   b.className = "btn";
@@ -796,16 +793,44 @@ if(m.song){
 let songRequestId = 0;
 
 function playSong(src, start = 0) {
-  audio.pause();
-
-  audio.src = src;
+  audio.preload = "auto";
   audio.style.display = "block";
 
-  audio.currentTime = start;
+  const sameSong = audio.getAttribute("src") === src;
 
-  audio.play().catch(error => {
-    console.error("Song playback error:", error);
-  });
+  // Don't interrupt a song that's already starting or playing.
+  if (sameSong && !audio.paused) return;
+
+  if (!sameSong) {
+    audio.pause();
+    audio.src = src;
+  }
+
+  // Set the starting position only after metadata is available.
+  const setStart = () => {
+    if (start > 0 && Number.isFinite(audio.duration)) {
+      audio.currentTime = Math.min(start, audio.duration);
+    }
+  };
+
+  if (audio.readyState >= 1) {
+    setStart();
+  } else if (start > 0) {
+    audio.addEventListener("loadedmetadata", setStart, { once: true });
+  }
+
+  audio.onerror = () => {
+    console.error("Song file error:", src, audio.error);
+  };
+
+  // Start playback directly from the button click.
+  const result = audio.play();
+
+  if (result) {
+    result.catch(error => {
+      console.error("Playback failed:", error.name, error.message);
+    });
+  }
 }
 
 function closeModal(){
