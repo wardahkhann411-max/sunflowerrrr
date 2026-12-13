@@ -314,7 +314,6 @@ margin: 15px auto 35px;  text-align: center;
     0 0 18px #ff69c8,
     0 0 35px #e600a9;
 }
-/* MOBILE GALLERY FIX — 2 COLUMNS, 4 ROWS */
 
 
   .world {
@@ -367,8 +366,6 @@ margin: 15px auto 35px;  text-align: center;
 
 }
  
-/* CLEAN MOBILE RESPONSIVE LAYOUT */
-@media (max-width: 650px) {
 
   /* Compact, square enchanted garden */
   #world.world {
@@ -486,6 +483,128 @@ margin: 15px auto 35px;  text-align: center;
   .close {
     padding: 8px 12px !important;
   }
+}
+
+/* FINAL MOBILE FIX */
+@media (max-width:650px) {
+
+  /* Compact square garden */
+  #world {
+    width: min(94vw, 400px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 24px auto 35px !important;
+    border-radius: 25px !important;
+    background:
+      linear-gradient(rgba(30,15,60,.12),rgba(30,15,60,.18)),
+      url("./garden-bg.webp") center / cover no-repeat !important;
+    overflow: hidden !important;
+  }
+
+  /* Actual 2x4 layout */
+  #memories {
+    position: absolute !important;
+    inset: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: repeat(4,minmax(0,1fr)) !important;
+    gap: 8px !important;
+    padding: 12px !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #memories .memory {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 4px 4px 13px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    animation: none !important;
+    overflow: hidden !important;
+  }
+
+  #memories .memory img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+  }
+
+  /* Keep modal compact and centered */
+  #modal {
+    padding: 8px !important;
+    align-items: center !important;
+  }
+
+  #modal .modalBox {
+    width: 100% !important;
+    max-width: 460px !important;
+    max-height: 88dvh !important;
+    padding: 14px !important;
+    overflow-y: auto !important;
+    border-radius: 22px !important;
+  }
+
+  #modal #modalTitle {
+    font-size: 30px !important;
+    margin: 8px 0 !important;
+  }
+
+  #modal #modalImg {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 20dvh !important;
+    object-fit: contain !important;
+    margin: 8px auto !important;
+  }
+
+  #modal #modalMessage {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    margin: 8px 0 !important;
+  }
+
+  #modal #modalExtra {
+    margin: 8px 0 !important;
+  }
+
+  #modal #audio {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 8px 0 !important;
+  }
+
+  #modal .btn {
+    padding: 10px 16px !important;
+    margin: 6px auto !important;
+  }
+
+  /* Reduce excess page spacing */
+  main {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .sectionTitle {
+    font-size: 40px !important;
+  }
+
 }
 
 </style>
