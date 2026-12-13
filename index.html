@@ -792,18 +792,45 @@ function openMemory(i,el){
  found.add(i);document.getElementById("count").textContent=found.size+" / 6 memories discovered";
  if(found.size===6)document.getElementById("reveal").disabled=false;
 }
+let songRequestId = 0;
+
 function playSong(src, start = 0) {
+  const requestId = ++songRequestId;
+
   audio.pause();
-  audio.src = src;
+  audio.removeAttribute("src");
+  audio.load();
+
   audio.style.display = "block";
+  audio.src = src;
+
+  audio.onerror = () => {
+    if (requestId !== songRequestId) return;
+
+    console.error("Song loading error:", audio.error, src);
+  };
 
   audio.onloadedmetadata = () => {
-    audio.currentTime = start;
-    audio.play().catch(() => {
-      alert("Song not found! Check the Songs folder and filename.");
-    });
-    audio.onloadedmetadata = null;
+    if (requestId !== songRequestId) return;
+
+    if (start > 0) {
+      audio.currentTime = start;
+    }
   };
+
+  audio.load();
+
+  // Start loading and playback immediately from the click.
+  const playback = audio.play();
+
+  if (playback) {
+    playback.catch(error => {
+      if (requestId !== songRequestId) return;
+
+      console.error("Playback failed:", error);
+    });
+  }
+}
 
   audio.load();
 }
