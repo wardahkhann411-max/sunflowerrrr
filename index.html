@@ -352,25 +352,27 @@ margin: 15px auto 35px;  text-align: center;
 #memories .memory {
     position: absolute !important;
 
-    width: 130px !important;
-    max-width: 130px !important;
-    height: 165px !important;
+    width: 65px !important;
+    max-width: 65px !important;
+    height: 100px !important;
 
     min-width: 0 !important;
     min-height: 0 !important;
 
+    padding: 5px 5px 12px !important;
     margin: 0 !important;
-    padding: 6px 6px 14px !important;
 
     box-sizing: border-box !important;
     overflow: hidden !important;
 
     background: #fffafc !important;
     border: 2px solid #f9d9f3 !important;
-    border-radius: 4px !important;
+    border-radius: 5px !important;
 
-    transform: rotate(var(--r, 0deg)) !important;
-    animation: memoryFloat var(--dur, 5s) ease-in-out infinite alternate !important;
+    transform: rotate(var(--r)) !important;
+
+    animation: memoryFloat var(--dur, 5s)
+      ease-in-out infinite alternate !important;
 }
  
   #memories .memory img {
