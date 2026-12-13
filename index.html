@@ -446,6 +446,95 @@ margin: 15px auto 35px;  text-align: center;
     padding: 10px 16px !important;
   }
 }
+/* GLOBAL MOBILE RESPONSIVENESS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img, iframe, video {
+    max-width: 100%;
+}
+
+main, header, footer {
+    max-width: 100%;
+}
+
+/* Prevent floating quote from stretching the page */
+
+.floating-quote {
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* MOBILE SIZING */
+
+@media (max-width: 650px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .hero {
+        width: 100%;
+        padding: 30px 14px !important;
+    }
+
+    .heroInner {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 55px);
+        overflow-wrap: break-word;
+    }
+
+    .hero p {
+        max-width: 100%;
+    }
+
+    .heroButtons .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    main {
+        width: 100%;
+        padding: 12px !important;
+    }
+
+    .sectionTitle {
+        font-size: clamp(32px, 9vw, 42px) !important;
+    }
+
+    .queen-message,
+    .note {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px;
+    }
+
+    .muffles-signature {
+        font-size: 36px;
+    }
+}
+ 
 </style>
 </head>
 <body>
