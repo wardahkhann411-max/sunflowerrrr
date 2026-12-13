@@ -314,6 +314,58 @@ margin: 15px auto 35px;  text-align: center;
     0 0 18px #ff69c8,
     0 0 35px #e600a9;
 }
+/* MOBILE GALLERY FIX — 2 COLUMNS, 4 ROWS */
+@media screen and (max-width: 650px) {
+
+  .world {
+    width: calc(100% - 24px) !important;
+    max-width: 100% !important;
+    min-height: 980px !important;
+    height: 980px !important;
+    margin: 24px auto 55px !important;
+    box-sizing: border-box !important;
+    border-radius: 28px !important;
+    background-image: url("./garden-bg.webp") !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .memories {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .memory {
+    width: 42% !important;
+    max-width: none !important;
+    padding: 7px 7px 17px !important;
+    box-sizing: border-box !important;
+    transform: rotate(var(--r)) !important;
+  }
+
+  .memory img {
+    width: 100% !important;
+    height: 115px !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+  }
+
+  /* Column 1 */
+  .memory:nth-child(1) { left: 4% !important; top: 6% !important; }
+  .memory:nth-child(3) { left: 4% !important; top: 28% !important; }
+  .memory:nth-child(5) { left: 4% !important; top: 50% !important; }
+  .memory:nth-child(7) { left: 4% !important; top: 72% !important; }
+
+  /* Column 2 */
+  .memory:nth-child(2) { left: 54% !important; top: 6% !important; }
+  .memory:nth-child(4) { left: 54% !important; top: 28% !important; }
+  .memory:nth-child(6) { left: 54% !important; top: 50% !important; }
+  .memory:nth-child(8) { left: 54% !important; top: 72% !important; }
+
+}
 </style>
 </head>
 <body>
