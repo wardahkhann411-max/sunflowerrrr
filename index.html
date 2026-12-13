@@ -352,25 +352,28 @@ margin: 15px auto 35px;  text-align: center;
   }
 
  /* Individual floating Polaroid pictures */
+/* Restore independently positioned floating Polaroids */
 #memories .memory {
     position: absolute !important;
 
-    width: 110px !important;
-    max-width: 110px !important;
-    height: auto !important;
-
-    aspect-ratio: 4 / 5 !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    height: 150px !important;
 
     min-width: 0 !important;
     min-height: 0 !important;
 
     margin: 0 !important;
-    padding: 6px 6px 12px !important;
+    padding: 6px 6px 14px !important;
 
     box-sizing: border-box !important;
     overflow: hidden !important;
 
-    transform: rotate(var(--r)) !important;
+    background: #fffafc !important;
+    border: 2px solid #f9d9f3 !important;
+    border-radius: 4px !important;
+
+    transform: rotate(var(--r, 0deg)) !important;
     animation: memoryFloat var(--dur, 5s) ease-in-out infinite alternate !important;
 }
  
