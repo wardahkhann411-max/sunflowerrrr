@@ -566,6 +566,20 @@ main, header, footer {
         padding: 18px !important;
     }
 }
+/* Reduce space before the footer */
+main {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+footer {
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+}
+
+.muffles-signature {
+    margin-top: 4px !important;
+}
 </style>
 </head>
 <body>
@@ -760,7 +774,20 @@ function openMemory(i,el){
  const extra=document.getElementById("modalExtra");extra.innerHTML="";
  yt.src="";yt.style.display="none";audio.pause();audio.removeAttribute("src");audio.style.display="none";audio.load();
  if(m.voice){audio.src=DATA.voice;audio.style.display="block"}
- if(m.song){const b=document.createElement("button");b.className="btn";b.textContent="Play song ♫";b.onclick=()=>playSong(m.song,m.start);extra.appendChild(b)}
+if(m.song){
+  // Preload the song when the memory opens
+  audio.preload = "auto";
+  audio.src = m.song;
+  audio.style.display = "block";
+  audio.load();
+
+  const b = document.createElement("button");
+  b.className = "btn";
+  b.textContent = "Play song ♫";
+  b.onclick = () => playSong(m.song, m.start);
+
+  extra.appendChild(b);
+}
  if(m.secret){const s=document.createElement("p");s.textContent="🐈 Guardian Kitty's secret: " + DATA.hiddenMessage;extra.appendChild(s);unlockSecret()}
  modal.classList.add("open");document.body.style.overflow="hidden";
  found.add(i);document.getElementById("count").textContent=found.size+" / 6 memories discovered";
