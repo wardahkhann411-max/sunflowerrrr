@@ -769,41 +769,16 @@ function openMemory(i,el){
 let songRequestId = 0;
 
 function playSong(src, start = 0) {
-  const requestId = ++songRequestId;
-
   audio.pause();
-  audio.removeAttribute("src");
-  audio.load();
 
-  audio.style.display = "block";
   audio.src = src;
+  audio.style.display = "block";
 
-  audio.onerror = () => {
-    if (requestId !== songRequestId) return;
+  audio.currentTime = start;
 
-    console.error("Song loading error:", audio.error, src);
-  };
-
-  audio.onloadedmetadata = () => {
-    if (requestId !== songRequestId) return;
-
-    if (start > 0) {
-      audio.currentTime = start;
-    }
-  };
-
-  audio.load();
-
-  // Start loading and playback immediately from the click.
-  const playback = audio.play();
-
-  if (playback) {
-    playback.catch(error => {
-      if (requestId !== songRequestId) return;
-
-      console.error("Playback failed:", error);
-    });
-  }
+  audio.play().catch(error => {
+    console.error("Song playback error:", error);
+  });
 }
 
 function closeModal(){
