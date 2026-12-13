@@ -552,6 +552,32 @@ main, header, footer {
         font-size: 36px;
     }
 }
+/* FINAL MOBILE GARDEN SIZE FIX */
+@media screen and (max-width: 650px) {
+
+    #world.world {
+        width: 96vw !important;
+        max-width: 600px !important;
+
+        height: auto !important;
+        min-height: 340px !important;
+        max-height: none !important;
+
+        aspect-ratio: 5 / 4 !important;
+
+        margin: 20px auto 35px !important;
+
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    #memories.memories {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        padding: 18px !important;
+    }
+}
  
 </style>
 </head>
